@@ -33,7 +33,7 @@ public class LoginSystem {
         System.out.print("Enter username (must not be more than 5 characters and must have a '_'): ");
         username = input.nextLine();
 
-        System.out.print("Enter password (must have 8 characters or more, at least 1 number and a special character): ");
+        System.out.print("Enter password (must have 8 characters or more, at least 1 number, a capital letter and a special character): ");
         password = input.nextLine();
 
         System.out.print("Enter cellphone number (must have a South African international code '+27'): ");
@@ -86,7 +86,8 @@ if (authenticated) {
         System.out.println("""
                 1) Send Messages
                 2) Show recently sent messages
-                3) Quit""");
+                3) Stored Mesages
+                4) Quit""");
         
         System.out.print("Select option: ");
 
@@ -106,13 +107,13 @@ if (authenticated) {
 
                    System.out.println("\nMessage " + i);
 
-                   System.out.print("Recipient (must have a South African international code '+27'): ");
+                   System.out.print("Recipient cellphone number (must have a South African international code '+27'): ");
                    String recipient = input.nextLine();
 
                    System.out.print("Message (Must have less than 250 characters): ");
                    String text = input.nextLine();
 
-                   Message message = new Message(recipient, text);
+                   Message message = new Message(recipient, text, username);
 
                    System.out.println("Choose an option:");
                    System.out.println("1) Send Message");
@@ -136,20 +137,110 @@ if (authenticated) {
 
             case 3:
 
+                 int displayOption;
+
+                do {
+
+                    System.out.println("""
+                            ===== STORED MESSAGE REPORTS =====
+                            1) Display Sender and Recipient
+                            2) Display Longest Message
+                            3) Search Message ID
+                            4) Search Recipient
+                            5) Delete Message by Hash
+                            6) Display Full Report
+                            7) Back""");
+
+                    System.out.print("Select option: ");
+
+                    displayOption = input.nextInt();
+                    input.nextLine();
+
+                    switch(displayOption)
+                    {
+                        case 1:
+
+                            System.out.println(Message.displayStoredSenderAndRecipients());
+
+                            break;
+
+                        case 2:
+
+                            System.out.println(Message.displayLongestMessage());
+
+                            break;
+
+                        case 3:
+
+                            System.out.print("Enter Message ID: ");
+
+                            String searchID = input.nextLine();
+
+                            System.out.println(Message.searchMessageID(searchID));
+
+                            break;
+
+                        case 4:
+
+                            System.out.print("Enter Recipient: ");
+
+                            String searchRecipient = input.nextLine();
+
+                            System.out.println(Message.searchUsingPhoneNum(searchRecipient));
+
+                            break;
+
+                        case 5:
+
+                            System.out.print("Enter Message Hash: ");
+
+                            String hash = input.nextLine();
+
+                            System.out.println(Message.deleteUsingHash(hash));
+
+                            break;
+
+                        case 6:
+
+                            System.out.println(
+                                    Message.displayStoredMessage()
+                            );
+
+                            break;
+
+                        case 7:
+
+                            System.out.println(
+                                    "Returning to Main Menu..."
+                            );
+
+                            break;
+
+                        default:
+
+                            System.out.println("Invalid option.");
+        }
+
+    } while(displayOption != 7);
+
+    break;
+
+                
+            
+            case 4:
+                
                 System.out.println("Goodbye.");
-
-                break;
-
+                
             default:
 
                 System.out.println("Invalid option.");
         }
 
-    } while (option != 3);
+    } while (option != 4);
 
 } else {
 
-    System.out.println("Access to QuickChat denied.");
+    System.out.println("Invalid Username or Password.");
 }        input.close();
     }
 }
